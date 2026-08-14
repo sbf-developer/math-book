@@ -1,0 +1,1697 @@
+\documentclass[11pt,openany]{book}
+
+% A clean, self-contained beginner-to-advanced mathematics book.
+\usepackage[a4paper,margin=1in,headheight=22pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,longtable,tabularx}
+\usepackage{enumitem}
+\usepackage{multicol}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,shapes.geometric,fit}
+\usepackage{tcolorbox}
+\tcbuselibrary{breakable,skins}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+\usepackage{listings}
+\hypersetup{pageanchor=false}
+
+\definecolor{ink}{HTML}{243047}
+\definecolor{navy}{HTML}{17324D}
+\definecolor{blue}{HTML}{2878A8}
+\definecolor{teal}{HTML}{238C86}
+\definecolor{gold}{HTML}{C58A22}
+\definecolor{paper}{HTML}{F6F8FB}
+\definecolor{line}{HTML}{D9E1EA}
+\definecolor{softblue}{HTML}{EAF4FA}
+\definecolor{softgold}{HTML}{FFF7E5}
+\definecolor{softteal}{HTML}{EAF8F5}
+\definecolor{softred}{HTML}{FFF0EE}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  urlcolor=teal,
+  citecolor=navy,
+  pdftitle={Mathematics: A Guided Journey from Zero to the Mathematical Universe},
+  pdfauthor={Scott Brodie Forsyth}
+}
+
+\pagecolor{white}
+\color{ink}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlist{itemsep=2pt,topsep=3pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\small\textcolor{navy}{\thepage\quad\leftmark}}
+\fancyhead[RO]{\small\textcolor{navy}{\rightmark\quad\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{line}\leaders\hrule height \headrulewidth\hfill}}
+\fancypagestyle{plain}{\fancyhf{}\fancyfoot[C]{\small\textcolor{navy}{\thepage}}\renewcommand{\headrulewidth}{0pt}}
+
+\titleformat{\chapter}[display]
+  {\normalfont\bfseries\color{navy}}
+  {\filleft\Large\chaptertitlename\ \thechapter}
+  {8pt}{\Huge\filright}
+\titlespacing*{\chapter}{0pt}{-20pt}{28pt}
+\titleformat{\section}{\Large\bfseries\color{navy}}{\thesection}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{blue}}{\thesubsection}{0.6em}{}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+
+\newtheoremstyle{bookthm}
+  {6pt}{6pt}{\itshape}{}{}{\bfseries\color{navy}}{.5em}{}
+\theoremstyle{bookthm}
+\newtheorem{theorem}{Theorem}[chapter]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{exercise}[theorem]{Exercise}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+
+\newtcolorbox{keybox}{breakable,enhanced,boxrule=0pt,frame hidden,
+  borderline west={3pt}{0pt}{teal},colback=softteal,coltext=ink,
+  left=10pt,right=10pt,top=7pt,bottom=7pt}
+\newtcolorbox{idea}{breakable,enhanced,boxrule=0pt,frame hidden,
+  borderline west={3pt}{0pt}{blue},colback=softblue,coltext=ink,
+  left=10pt,right=10pt,top=7pt,bottom=7pt}
+\newtcolorbox{warning}{breakable,enhanced,boxrule=0pt,frame hidden,
+  borderline west={3pt}{0pt}{gold},colback=softgold,coltext=ink,
+  left=10pt,right=10pt,top=7pt,bottom=7pt}
+\newtcolorbox{checkpoint}{breakable,enhanced,boxrule=0.5pt,colframe=line,
+  colback=paper,coltext=ink,left=10pt,right=10pt,top=7pt,bottom=7pt}
+
+\newcommand{\chapterintro}[1]{\begin{keybox}\textbf{Chapter aim.} #1\end{keybox}\vspace{4pt}}
+\newcommand{\bridge}[1]{\begin{idea}\textbf{Where this leads.} #1\end{idea}}
+\newcommand{\practice}[1]{\begin{checkpoint}\textbf{Practice set.} #1\end{checkpoint}}
+\newcommand{\term}[1]{\textbf{#1}}
+
+\lstset{basicstyle=\ttfamily\small,keywordstyle=\color{blue},commentstyle=\color{teal},
+  frame=single,rulecolor=\color{line},backgroundcolor=\color{paper},columns=fullflexible,
+  showstringspaces=false}
+
+\begin{document}
+
+% -----------------------------------------------------------------------------
+% COVER
+% -----------------------------------------------------------------------------
+\begin{titlepage}
+\thispagestyle{empty}
+\begin{tikzpicture}[remember picture,overlay]
+  \fill[navy] (current page.north west) rectangle (current page.south east);
+  \fill[blue,opacity=.22] (current page.north west) -- ++(0,-8cm) -- ++(16cm,8cm) -- cycle;
+  \fill[teal,opacity=.19] (current page.south east) -- ++(0,8cm) -- ++(-15cm,-8cm) -- cycle;
+  \draw[white,opacity=.17,line width=1pt] ($(current page.center)+(-10,-7)$) circle (7);
+  \draw[white,opacity=.17,line width=1pt] ($(current page.center)+(7,5)$) circle (5);
+  \foreach \x/\y in {-6/4,-3/1,0/-3,4/2,7/-1} {
+    \fill[white,opacity=.55] ($(current page.center)+(\x,\y)$) circle (2pt);
+  }
+\end{tikzpicture}
+\vspace*{2.2cm}
+\begin{flushleft}
+  {\color{white}\fontsize{15}{18}\selectfont A BEGINNER-FIRST GUIDE}\par
+  \vspace{1.0cm}
+  {\color{white}\fontsize{39}{44}\selectfont\bfseries MATHEMATICS}\par
+  \vspace{0.35cm}
+  {\color{white}\fontsize{19}{25}\selectfont From Zero to the\par Mathematical Universe}\par
+  \vspace{1.1cm}
+  {\color{white!85}\large Arithmetic, algebra, geometry, calculus,\par
+  probability, proof, and the wider mathematical map}\par
+\end{flushleft}
+\vfill
+\begin{flushleft}
+  {\color{white}\large Scott Brodie Forsyth}\par
+  \vspace{0.2cm}
+  {\color{white!70}\small First edition \textperiodcentered\ 2026}
+\end{flushleft}
+\end{titlepage}
+
+\hypersetup{pageanchor=false}
+\frontmatter
+\chapter*{A note to the reader}
+\addcontentsline{toc}{chapter}{A note to the reader}
+
+This book is for the person who wants a real map of mathematics but does not yet
+have the map's vocabulary. It starts with counting and ends by showing how
+analysis, algebra, geometry, probability, computation, and applied mathematics
+fit together.
+
+No single book can contain every theorem, technique, or research frontier. The
+goal here is more useful: to build a connected mental model, teach the core
+language, and make the next serious textbook in any branch feel approachable.
+
+\begin{keybox}
+\textbf{The central habit.} Mathematics is not mainly a collection of formulas.
+It is the disciplined study of patterns, quantities, structures, change, and
+uncertainty. Learn what a definition allows you to say, why a method works, and
+when its assumptions fail.
+\end{keybox}
+
+\section*{How to use this book}
+\begin{enumerate}
+  \item Read the explanation once without trying to memorize everything.
+  \item Work the examples by hand, covering the solution first.
+  \item Attempt the practice questions before looking for help.
+  \item Keep a mistake log: write what you tried, where it failed, and what
+        the corrected idea was.
+  \item Revisit earlier chapters. Mathematics is a network, not a staircase.
+\end{enumerate}
+
+The symbol \(\square\) marks the end of a proof. Definitions are deliberately
+precise; examples are deliberately concrete. When a topic becomes advanced, the
+book gives its motivating question, its central objects, and its place in the
+larger picture rather than pretending that a paragraph has replaced a course.
+
+\chapter*{The route from zero to 100}
+\addcontentsline{toc}{chapter}{The route from zero to 100}
+
+\begin{center}
+\begin{tikzpicture}[
+  node distance=5mm and 7mm,
+  box/.style={rounded corners,draw=line,fill=paper,align=center,text width=3.0cm,minimum height=1.0cm,font=\small},
+  arrow/.style={-{Latex[length=2mm]},line width=.7pt,color=teal}
+]
+\node[box] (a) {Numbers\\and operations};
+\node[box,right=of a] (b) {Algebra\\and functions};
+\node[box,right=of b] (c) {Geometry\\and trigonometry};
+\node[box,below=of b] (d) {Proof, logic,\\and discrete math};
+\node[box,below=of c] (e) {Calculus\\and change};
+\node[box,below=of a] (f) {Linear algebra\\and vectors};
+\node[box,below=of d] (g) {Probability,\\statistics, data};
+\node[box,below=of e] (h) {Equations,\\models, computation};
+\draw[arrow] (a)--(b); \draw[arrow] (b)--(c); \draw[arrow] (b)--(d);
+\draw[arrow] (b)--(e); \draw[arrow] (a)--(f); \draw[arrow] (d)--(g);
+\draw[arrow] (e)--(h); \draw[arrow] (f)--(h); \draw[arrow] (g)--(h);
+\end{tikzpicture}
+\end{center}
+
+The order is friendly, not sacred. A programmer may want discrete mathematics
+early; an engineer may want vectors and calculus; a social scientist may want
+statistics and causal reasoning. The chapters explain the dependencies so you
+can branch intelligently.
+
+\tableofcontents
+
+\mainmatter
+\hypersetup{pageanchor=true}
+
+% -----------------------------------------------------------------------------
+\part{The language of quantity}
+% -----------------------------------------------------------------------------
+
+\chapter{Starting from zero: numbers and operations}
+\chapterintro{Learn to read quantities, calculate reliably, estimate sensibly,
+and translate ordinary situations into arithmetic.}
+
+\section{What a number is doing}
+A number can answer different questions. It can count objects, label a position,
+measure a quantity, compare sizes, or encode a relationship. The symbol \(7\)
+does not tell you which role it is playing; context does.
+
+The counting numbers are commonly written
+\[
+  \N=\{0,1,2,3,\ldots\}.
+\]
+The integers include negative numbers:
+\[
+  \Z=\{\ldots,-3,-2,-1,0,1,2,3,\ldots\}.
+\]
+The rational numbers are fractions \(p/q\) with integers \(p\) and nonzero
+integer \(q\). The real numbers include rational and irrational numbers such as
+\(\sqrt2\) and \(\pi\). Complex numbers will appear later.
+
+\begin{idea}
+\textbf{Number line.} Every real number has a position on a line. Moving right
+means adding; moving left means subtracting. Distance from zero is the absolute
+value: \(\abs{-5}=5\). This picture makes negative numbers less mysterious.
+\end{idea}
+
+\section{Place value and the four operations}
+In base ten, the number \(4,305\) means
+\[
+  4\cdot10^3+3\cdot10^2+0\cdot10+5.
+\]
+Addition combines quantities. Subtraction finds a difference or removes a
+quantity. Multiplication is repeated scaling or repeated addition. Division
+asks how many equal groups fit, or how large each group is.
+
+\begin{example}
+\textbf{A practical calculation.} If a trip is 186 km and the car uses 6 litres
+per 100 km, the fuel used is
+\[
+  186\cdot\frac{6}{100}=11.16\text{ litres}.
+\]
+The unit conversion is part of the mathematics, not decoration.
+\end{example}
+
+\section{Order of operations}
+When an expression mixes operations, use a convention:
+\[
+  \text{parentheses} \;\to\; \text{exponents} \;\to\;
+  \text{multiplication/division} \;\to\; \text{addition/subtraction}.
+\]
+Multiplication and division have equal priority and are evaluated left to right;
+the same is true of addition and subtraction.
+
+\begin{example}
+\[
+  3+2(5^2-4)=3+2(21)=45.
+\]
+Writing the intermediate step prevents the common error of doing addition before
+multiplication.
+\end{example}
+
+\section{Estimation and checking}
+Exact calculation is not always the first skill. For \(49\cdot 21\), the estimate
+\(50\cdot20=1000\) tells you that an answer like 102.9 is impossible. A second
+method, a rough bound, or a units check catches many errors.
+
+\begin{keybox}
+\textbf{Mathematical reflex:} before calculating, predict the sign, approximate
+size, and unit of the answer. After calculating, compare the result to that
+prediction.
+\end{keybox}
+
+\section{Factors, multiples, and divisibility}
+A factor of \(n\) divides \(n\) with no remainder. A prime number greater than 1
+has exactly two positive factors: 1 and itself. Every positive integer greater
+than 1 can be written as a product of primes; this is the fundamental arithmetic
+structure behind many later results.
+
+\begin{example}
+\[
+  84=2\cdot42=2^2\cdot21=2^2\cdot3\cdot7.
+\]
+The greatest common divisor of 84 and 30 is therefore \(2\cdot3=6\).
+\end{example}
+
+\practice{Try these without a calculator: (a) \(17+28\); (b) \(9\cdot14\);
+(c) \(360/12\); (d) \(4+3(8-5)^2\); (e) estimate \(198\cdot51\) before finding
+the exact value; (f) factor 180 into primes.}
+
+\bridge{Fractions and ratios let arithmetic describe rates, mixtures, scale, and
+percentage change. They are the bridge from counting to algebra.}
+
+% -----------------------------------------------------------------------------
+\chapter{Fractions, decimals, percentages, and ratios}
+\chapterintro{Represent the same quantity in several forms and reason about
+proportion, rates, and change.}
+
+\section{Fractions as numbers}
+In \(a/b\), the denominator \(b\) tells how many equal parts make a whole and
+the numerator \(a\) tells how many parts are present. Fractions are numbers on
+the number line, not merely instructions to divide.
+
+To add fractions, use a common denominator. To multiply, multiply numerators and
+denominators. To divide by a fraction, multiply by its reciprocal:
+\[
+  \frac{a}{b}\div\frac{c}{d}=\frac{a}{b}\cdot\frac{d}{c}.
+\]
+
+\begin{example}
+\[
+  \frac{2}{3}+\frac{5}{8}=\frac{16}{24}+\frac{15}{24}=\frac{31}{24}.
+\]
+The denominator 24 is a common multiple of 3 and 8.
+\end{example}
+
+\section{Decimals and percentages}
+A terminating decimal is a fraction with a denominator that, after simplifying,
+contains only factors 2 and 5. The decimal \(0.375\) is
+\[
+  0.375=\frac{375}{1000}=\frac{3}{8}=37.5\%.
+\]
+To convert a decimal to a percentage, multiply by 100 and add the percent sign.
+
+\section{Ratios, rates, and proportional reasoning}
+A ratio compares quantities. A rate compares quantities with different units:
+60 km per hour is a ratio of distance to time. If two quantities are directly
+proportional, \(y=kx\), so the ratio \(y/x\) stays constant.
+
+\begin{example}
+If 4 notebooks cost 28 kroner, the unit price is \(28/4=7\) kroner. At the
+same price, 11 notebooks cost \(11\cdot7=77\) kroner. The assumption of a
+constant unit price is the model.
+\end{example}
+
+\section{Percentage change}
+An increase of \(r\%\) multiplies a quantity by \(1+r/100\). A decrease of
+\(r\%\) multiplies it by \(1-r/100\). Two successive changes multiply; they do
+not simply add.
+\[
+  100\xrightarrow{+20\%}120\xrightarrow{-20\%}96.
+\]
+The final value is 4\% below the starting value.
+
+\begin{warning}
+\textbf{Base matters.} “A is 25\% larger than B” is not the same statement as
+“B is 25\% smaller than A.” Percentages are relative to a reference quantity.
+\end{warning}
+
+\section{Proportional models}
+Recipes, maps, currency exchange, speed, density, and concentration all use
+proportion. If 1 cm on a map represents 2 km, then 7.5 cm represents 15 km.
+Always state which units are being compared; dimensional analysis is a simple
+form of error prevention.
+
+\practice{(a) Simplify \(42/56\). (b) Compute \(3/4+5/6\). (c) Convert 0.0625
+to a fraction and a percentage. (d) A price of 800 increases by 15\% and then
+decreases by 15\%; what is the result? (e) A solution is 12\% salt by mass;
+how much salt is in 350 g?}
+
+\bridge{Once numbers can stand for unknown quantities, arithmetic becomes
+algebra: a language for expressing general rules and solving constraints.}
+
+% -----------------------------------------------------------------------------
+\chapter{Negative numbers, powers, roots, and scientific notation}
+\chapterintro{Extend arithmetic to signed quantities and compactly represent
+very large or very small values.}
+
+\section{Signed quantities}
+Adding a negative number moves left on the number line. Subtracting a number is
+adding its opposite:
+\[
+  7-(-3)=7+3=10.
+\]
+The sign rules for multiplication follow the idea of reversing direction:
+positive times positive is positive, positive times negative is negative, and two
+reversals give positive.
+
+\section{Powers and exponent laws}
+For a positive integer \(n\), \(a^n\) means multiplying \(a\) by itself \(n\) times.
+The useful laws are
+\[
+ a^ma^n=a^{m+n},\qquad \frac{a^m}{a^n}=a^{m-n},\qquad
+ (a^m)^n=a^{mn},\qquad a^0=1\;(a\ne0).
+\]
+Negative powers mean reciprocals: \(a^{-n}=1/a^n\). Fractional powers connect
+exponents and roots: \(a^{1/n}=\sqrt[n]{a}\).
+
+\begin{example}
+\[
+ \frac{2^5\cdot2^{-2}}{2}=2^{5-2-1}=2^2=4.
+\]
+The base must be the same before exponents can be combined.
+\end{example}
+
+\section{Roots and irrational numbers}
+The square root \(\sqrt{x}\) is the nonnegative number whose square is \(x\). Some
+roots cannot be written as fractions. If \(\sqrt2=p/q\) in lowest terms, then
+\(p^2=2q^2\), forcing both \(p\) and \(q\) to be even, a contradiction. This
+is an early example of proof by contradiction.
+
+\section{Scientific notation}
+Scientific notation writes a nonzero number as \(a\times10^n\) with
+\(1\leq\abs a<10\). Thus
+\[
+  0.0000042=4.2\times10^{-6},\qquad
+  7,300,000=7.3\times10^6.
+\]
+It is useful for astronomy, physics, computing, and error estimates.
+
+\section{Order, intervals, and absolute value}
+The inequality \(a<x<b\) describes an interval. The absolute value equation
+\(\abs{x}=3\) has two solutions, \(x=3\) and \(x=-3\), because both are three
+units from zero. More generally, \(\abs{x-a}<r\) means the distance from \(x\) to
+\(a\) is less than \(r\): \(a-r<x<a+r\).
+
+\practice{(a) Simplify \((-3)^4\) and \(-3^4\); why do they differ? (b) Rewrite
+\(1/125\) as a power of 5. (c) Compute \((3\times10^5)(2\times10^{-3})\).
+(d) Solve \(\abs{x-4}=7\). (e) Explain in words why \(\sqrt2\) is not rational.}
+
+\bridge{Variables let us discuss an entire family of numbers at once. Equations
+turn descriptions into problems with unknowns.}
+
+% -----------------------------------------------------------------------------
+\chapter{Algebra: expressions, equations, and inequalities}
+\chapterintro{Use symbols to generalize arithmetic, solve constraints, and make
+hidden structure visible.}
+
+\section{Expressions and equality}
+An expression such as \(3x+2\) has a value once \(x\) is chosen. An equation such
+as \(3x+2=14\) asserts that two expressions have the same value. The equality
+sign is not “the answer comes next”; it is a claim that must remain true.
+
+\section{The algebraic laws}
+The distributive law connects multiplication and addition:
+\[
+  a(b+c)=ab+ac.
+\]
+It allows expansion and factoring. Factoring reverses expansion:
+\[
+  x^2-9=(x-3)(x+3).
+\]
+Like terms have the same variable part, so \(4x+7x=11x\), but \(4x+7x^2\)
+cannot be combined.
+
+\section{Solving linear equations}
+The goal is to isolate the unknown while preserving equality. Every operation
+must be applied to both sides.
+
+\begin{example}
+Solve \(5x-7=18\):
+\[
+  5x=25,\qquad x=5.
+\]
+Check: \(5(5)-7=18\). A check is part of the solution, not an optional ritual.
+\end{example}
+
+\section{Systems of equations}
+Two equations can constrain two unknowns. For
+\[
+  x+y=10,\qquad 2x-y=5,
+\]
+adding gives \(3x=15\), hence \(x=5\) and \(y=5\). Graphically, the solution is
+the intersection of two lines.
+
+\section{Quadratics}
+A quadratic equation has the form \(ax^2+bx+c=0\), with \(a\ne0\). Factoring,
+completing the square, and the quadratic formula are complementary methods:
+\[
+  x=\frac{-b\pm\sqrt{b^2-4ac}}{2a}.
+\]
+The discriminant \(\Delta=b^2-4ac\) tells how many real solutions exist:
+positive gives two, zero gives one repeated root, and negative gives none in
+\(\R\) but two in \(\C\).
+
+\section{Inequalities}
+Solving an inequality resembles solving an equation, except multiplying or
+dividing by a negative reverses the sign:
+\[
+  -2x>6\quad\Longrightarrow\quad x<-3.
+\]
+Solutions are often intervals rather than single points.
+
+\section{Word problems as models}
+Translate carefully. Define variables, state units, write relationships, solve,
+and interpret. If a taxi charges 40 kroner plus 12 kroner per kilometre, the
+cost function is \(C(d)=40+12d\). Algebra exposes assumptions: the model ignores
+traffic, waiting, and price changes.
+
+\begin{keybox}
+\textbf{Three levels of algebra.} (1) Simplify an expression. (2) Solve an
+equation or inequality. (3) Build an equation from a situation. The third level
+is the most valuable and the most easily skipped.
+\end{keybox}
+
+\practice{(a) Expand \((2x-3)(x+4)\). (b) Factor \(x^2+5x+6\). (c) Solve
+\(3(2x-1)=4x+9\). (d) Solve the system \(x-y=2,\;3x+y=10\). (e) Solve
+\(x^2-5x+6=0\). (f) Write a cost function for a service with a 75 kr fixed fee
+and 18 kr per hour.}
+
+\bridge{Functions turn input-output rules into objects we can graph, compare,
+compose, invert, and eventually differentiate.}
+
+% -----------------------------------------------------------------------------
+\chapter{Functions and graphs}
+\chapterintro{Understand functions as rules, graphs, transformations, and models
+of dependence.}
+
+\section{The function idea}
+A function assigns exactly one output to each allowed input. We write
+\(f:X\to Y\), where \(X\) is the domain and \(Y\) is a codomain. The set of
+outputs actually produced is the range. The rule \(f(x)=x^2\) has real domain
+\(\R\) and range \([0,\infty)\).
+
+\begin{example}
+For \(f(x)=2x+1\), \(f(3)=7\). The inverse rule is \(f^{-1}(y)=(y-1)/2\), so
+\(f^{-1}(7)=3\). An inverse exists only when different inputs do not collapse to
+the same output, unless the domain is restricted.
+\end{example}
+
+\section{Graphs and transformations}
+The graph is the set of points \((x,f(x))\). The vertical line test checks whether
+a picture is a function. Starting from \(y=f(x)\):
+\begin{align*}
+ y&=f(x)+k &&\text{moves up by }k,\\
+ y&=f(x-h) &&\text{moves right by }h,\\
+ y&=af(x) &&\text{scales vertical values by }a.
+\end{align*}
+
+\section{Important families}
+\begin{center}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.25\textwidth}X}
+\toprule
+Family & Typical form and behavior\\
+\midrule
+Linear & \(f(x)=mx+b\); constant rate of change.\\
+Quadratic & \(f(x)=ax^2+bx+c\); parabola, constant second difference.\\
+Polynomial & \(a_nx^n+\cdots+a_1x+a_0\); smooth algebraic curve.\\
+Rational & \(p(x)/q(x)\); may have holes or vertical asymptotes.\\
+Exponential & \(ab^x\); constant percentage growth or decay.\\
+Logarithmic & \(\log_b x\); inverse of exponential, turns products into sums.\\
+Periodic & \(A\sin(\omega x+\phi)+D\); repeats over time.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Composition and modeling}
+If \(f\) converts hours to minutes and \(g\) converts minutes to seconds, then
+\((g\circ f)(h)=g(f(h))\). Composition is the mathematical form of a pipeline.
+In modeling, choose a function because its behavior matches a mechanism, not
+because it fits a few data points attractively.
+
+\section{Logarithms}
+The statement \(\log_b x=y\) means \(b^y=x\), for \(b>0\), \(b\ne1\), \(x>0\).
+The main laws are
+\[
+ \log_b(uv)=\log_bu+\log_bv,\quad
+ \log_b(u/v)=\log_bu-\log_bv,\quad
+ \log_b(u^r)=r\log_bu.
+\]
+They are useful whenever multiplication becomes repeated percentage change or
+when scales span many powers of ten.
+
+\practice{(a) Find the domain of \(f(x)=1/(x-2)\). (b) For \(f(x)=x^2\), explain
+why a global inverse function does not exist on \(\R\). (c) Describe the graph
+of \(y=(x-3)^2+2\). (d) Solve \(2^x=16\). (e) A population follows
+\(P(t)=500(1.04)^t\); interpret 500 and 1.04.}
+
+\bridge{Geometry adds shape and space; trigonometry turns angles into numerical
+relationships and becomes essential for vectors, waves, and calculus.}
+
+% -----------------------------------------------------------------------------
+\chapter{Geometry, measurement, and trigonometry}
+\chapterintro{Build spatial intuition, calculate lengths and areas, and use angles
+to describe direction and periodic motion.}
+
+\section{Euclidean geometry}
+Points, lines, angles, and planes are ideal objects. A triangle's interior angles
+sum to \(180^\circ\). Similar triangles have equal corresponding angles and
+proportional corresponding sides. Similarity is the reason a map can represent a
+large region with a small drawing.
+
+The Pythagorean theorem states that for a right triangle with legs \(a,b\) and
+hypotenuse \(c\),
+\[
+ a^2+b^2=c^2.
+\]
+It is a statement about areas, lengths, and the structure of Euclidean space.
+
+\section{Area and volume}
+\begin{center}
+\begin{tabular}{ll@{\qquad}ll}
+\toprule
+Rectangle & \(A=lw\) & Triangle & \(A=\frac12 bh\)\\
+Circle & \(A=\pi r^2\) & Circumference & \(C=2\pi r\)\\
+Prism & \(V=Bh\) & Cylinder & \(V=\pi r^2h\)\\
+Sphere & \(V=\frac43\pi r^3\) & Cone & \(V=\frac13\pi r^2h\)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Area is two-dimensional and volume three-dimensional. Units must be squared or
+cubed accordingly.
+
+\section{Angles and the unit circle}
+Radians measure angle by arc length divided by radius. A full turn is \(2\pi\)
+radians. On the unit circle, the point at angle \(\theta\) is
+\((\cos\theta,\sin\theta)\). This single picture unifies triangles, rotations,
+waves, and complex multiplication.
+
+\section{Sine, cosine, and tangent}
+For an acute angle in a right triangle,
+\[
+ \sin\theta=\frac{\text{opposite}}{\text{hypotenuse}},\quad
+ \cos\theta=\frac{\text{adjacent}}{\text{hypotenuse}},\quad
+ \tan\theta=\frac{\text{opposite}}{\text{adjacent}}.
+\]
+The law of cosines generalizes Pythagoras:
+\[
+ c^2=a^2+b^2-2ab\cos C.
+\]
+
+\section{Coordinate geometry and vectors}
+The distance between \((x_1,y_1)\) and \((x_2,y_2)\) is
+\[
+ d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}.
+\]
+A vector has magnitude and direction. Adding vectors means combining displacements.
+The dot product
+\[
+ u\cdot v=\norm u\norm v\cos\theta
+\]
+measures alignment and later becomes the basic operation of linear algebra.
+
+\begin{example}
+If \(u=(3,4)\), then \(\norm u=\sqrt{3^2+4^2}=5\). A vector of length one in
+the same direction is \((3/5,4/5)\). Normalizing is useful in geometry,
+graphics, physics, and machine learning.
+\end{example}
+
+\practice{(a) A right triangle has legs 6 and 8; find its hypotenuse. (b) Find
+the area of a circle of radius 3. (c) Convert \(90^\circ\) to radians. (d) If
+\(\sin\theta=3/5\) for an acute angle, find \(\cos\theta\). (e) Find the dot
+product of \((2,-1)\) and \((4,3)\), and interpret its sign.}
+
+\bridge{Mathematical maturity means more than calculating. Proof gives a reliable
+way to know why a claim follows, and discrete mathematics studies finite
+structures, algorithms, and logical possibility.}
+
+% -----------------------------------------------------------------------------
+\part{Core branches of mathematics}
+% -----------------------------------------------------------------------------
+
+\chapter{Proof, logic, sets, and mathematical thinking}
+\chapterintro{Learn the grammar of rigorous reasoning: definitions, claims,
+quantifiers, implication, and proof strategies.}
+
+\section{Statements and logic}
+A proposition is a statement that is either true or false. “\(x>3\)” is not a
+proposition until a value or quantifier is supplied. The symbols \(\land\),
+\(\lor\), and \(\neg\) mean and, or, and not. An implication \(P\Rightarrow Q\)
+means that whenever \(P\) is true, \(Q\) must be true. It does not say that
+\(P\) is the only way for \(Q\) to be true.
+
+\section{Sets and quantifiers}
+A set is a collection of objects. \(x\in A\) means x belongs to A. The union
+\(A\cup B\) contains elements in either set; the intersection \(A\cap B\)
+contains elements in both. The quantifiers are
+\[
+ \forall\;\text{(for every)},\qquad \exists\;\text{(there exists)}.
+\]
+Negating a universal statement creates an existential counterexample:
+\[
+ \neg(\forall x\;P(x))\quad\Longleftrightarrow\quad\exists x\;\neg P(x).
+\]
+
+\section{Four proof patterns}
+\begin{enumerate}
+  \item \term{Direct proof:} assume the hypothesis and derive the conclusion.
+  \item \term{Contrapositive:} prove \(\neg Q\Rightarrow\neg P\), equivalent to
+        \(P\Rightarrow Q\).
+  \item \term{Contradiction:} assume the claim is false and derive an
+        impossibility.
+  \item \term{Induction:} prove a base case, then prove that truth at n implies
+        truth at n+1.
+\end{enumerate}
+
+\begin{theorem}[Sum of the first n integers]
+For every \(n\in\N\),
+\[
+  1+2+\cdots+n=\frac{n(n+1)}2.
+\]
+\end{theorem}
+\begin{proof}
+For \(n=1\), both sides equal 1. Assume the formula holds for n. Then
+\[
+  1+\cdots+n+(n+1)=\frac{n(n+1)}2+(n+1)
+  =\frac{(n+1)(n+2)}2.
+\]
+This is the formula for n+1, so induction completes the proof.
+\end{proof}
+
+\section{Necessary, sufficient, and equivalent}
+“P is sufficient for Q” means \(P\Rightarrow Q\). “P is necessary for Q” means
+\(Q\Rightarrow P\). “P if and only if Q,” written \(P\Leftrightarrow Q\), means
+both directions. Much mathematical writing is the careful management of these
+relationships.
+
+\begin{warning}
+\textbf{A plausible argument is not a proof.} Testing 100 examples can suggest
+a pattern but cannot establish a statement about infinitely many cases. One
+counterexample can disprove a universal claim.
+\end{warning}
+
+\practice{(a) Negate “every student passed.” (b) Give the contrapositive of “if
+an integer is divisible by 4, it is even.” (c) Prove that the sum of two even
+integers is even. (d) Find a counterexample to “the square of every integer is
+larger than the integer.” (e) Write the definition of an injective function in
+symbols.}
+
+\bridge{Discrete mathematics asks what can be counted, connected, ordered, or
+computed. It is the natural home of algorithms, networks, and finite structures.}
+
+% -----------------------------------------------------------------------------
+\chapter{Discrete mathematics: counting, graphs, and algorithms}
+\chapterintro{Study finite objects, efficient procedures, combinatorial growth,
+networks, and arithmetic with remainders.}
+
+\section{Counting principles}
+If one task has m choices and a second independent task has n choices, the pair
+has \(mn\) possibilities. If choices are mutually exclusive, add them. The
+number of ways to arrange n distinct objects is \(n!\). The number of ways to
+choose k objects from n without order is
+\[
+ \frac{n!}{k!(n-k)!}.
+\]
+
+\begin{example}
+The number of five-card hands from a 52-card deck is
+\(\frac{52!}{5!47!}=2,598,960\). This count is a denominator for many card
+probabilities.
+\end{example}
+
+\section{Sequences and recursion}
+A sequence is an ordered list. An arithmetic sequence adds a fixed difference;
+a geometric sequence multiplies by a fixed ratio. A recurrence defines a term
+from earlier terms, for example the Fibonacci sequence
+\[
+ F_0=0,\quad F_1=1,\quad F_{n+2}=F_{n+1}+F_n.
+\]
+Recursion is both a mathematical definition and a programming technique.
+
+\section{Modular arithmetic}
+The statement \(a\equiv b\pmod m\) means m divides \(a-b\). It is arithmetic
+on a clock: \(17\equiv5\pmod{12}\). Modular systems power checksums,
+calendars, pseudorandom generators, and public-key cryptography.
+
+\section{Graphs and networks}
+A graph consists of vertices and edges. It can represent roads, friendships,
+web links, or dependencies. A path follows edges; a cycle returns to its start.
+The degree of a vertex counts its incident edges. Breadth-first search finds
+shortest paths in an unweighted graph; depth-first search explores structure.
+
+\section{Algorithms and complexity}
+An algorithm is a finite, unambiguous procedure. Complexity asks how resources
+grow with input size n. Typical classes include
+\[
+ O(1),\quad O(\log n),\quad O(n),\quad O(n\log n),\quad O(n^2),\quad O(2^n).
+\]
+Big-O describes an upper growth scale, not an exact runtime. A theoretically
+slower algorithm can be faster for small inputs because constants and hardware
+matter.
+
+\begin{example}
+Binary search halves a sorted search interval at each step, so it needs at most
+about \(\log_2 n\) comparisons. A linear scan may need n comparisons, but it
+works without sorted data.
+\end{example}
+
+\section{A small algorithm in pseudocode}
+\begin{lstlisting}[language={Python}]
+def gcd(a, b):
+    while b != 0:
+        a, b = b, a % b
+    return abs(a)
+\end{lstlisting}
+This is the Euclidean algorithm. The remainder gets smaller at every step, so
+the process must stop. Its correctness follows from
+\(\gcd(a,b)=\gcd(b,a\bmod b)\).
+
+\practice{(a) How many three-letter strings can be made from 26 letters if
+repetition is allowed? (b) Compute \(\frac{8!}{2!6!}\). (c) Find the next three
+terms of 2, 6, 18, ... (d) Compute \(37\bmod 5\). (e) Describe a graph model
+for a city's bus network. (f) Why does binary search require sorted data?}
+
+\bridge{Calculus studies continuous change and accumulation. It turns the slope
+of a curve and the area under a curve into precise, computable objects.}
+
+% -----------------------------------------------------------------------------
+\chapter{Calculus: limits, derivatives, and integrals}
+\chapterintro{Understand instantaneous change, accumulation, approximation, and
+the fundamental connection between differentiation and integration.}
+
+\section{Limits and continuity}
+A limit describes what values \(f(x)\) approaches as x approaches a point. It is
+about nearby behavior, not necessarily the value at the point. Informally,
+\(\lim_{x\to a}f(x)=L\) means that choosing x sufficiently close to a makes
+f(x) as close to L as desired.
+
+A function is continuous at a if its value agrees with its limit there. Polynomials
+are continuous everywhere; rational functions can fail where their denominator
+is zero.
+
+\section{The derivative}
+The derivative is instantaneous rate of change:
+\[
+ f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}.
+\]
+The quotient is the slope of a secant line. Taking the limit turns it into the
+slope of the tangent line.
+
+\begin{example}
+For \(f(x)=x^2\),
+\[
+ \frac{(x+h)^2-x^2}{h}=2x+h\quad\Longrightarrow\quad f'(x)=2x.
+\]
+At x=3, the instantaneous slope is 6.
+\end{example}
+
+\section{Derivative rules}
+\[
+ (x^n)'=nx^{n-1},\quad (cf)'=cf',\quad (f+g)'=f'+g',
+\]
+\[
+ (fg)'=f'g+fg',\qquad
+ \left(\frac{f}{g}\right)'=\frac{f'g-fg'}{g^2},
+\]
+and the chain rule says
+\[
+ (f(g(x)))'=f'(g(x))g'(x).
+\]
+These rules encode how rates combine.
+
+\section{Applications of derivatives}
+Critical points occur where \(f'(x)=0\) or is undefined. A sign chart for the
+derivative can identify increasing and decreasing intervals, local maxima and
+minima, and optimization solutions. The derivative also supplies linear
+approximations:
+\[
+ f(a+h)\approx f(a)+f'(a)h.
+\]
+
+\section{The integral}
+The definite integral measures signed accumulation. For a nonnegative function,
+\(\int_a^b f(x)\dd x\) is the area under the curve. The indefinite integral is
+the family of antiderivatives.
+
+\begin{theorem}[Fundamental theorem of calculus]
+If F is differentiable and \(F'=f\), then
+\[
+ \int_a^b f(x)\dd x=F(b)-F(a).
+\]
+\end{theorem}
+This theorem says that differentiation and integration are inverse processes.
+
+\section{Several variables}
+For \(f(x,y)\), partial derivatives vary one input while holding the other fixed.
+The gradient
+\[
+ \nabla f=\left(\frac{\partial f}{\partial x},
+ \frac{\partial f}{\partial y}\right)
+\]
+points in the direction of steepest increase. Multiple integration measures mass,
+probability, area, and volume over regions.
+
+\begin{keybox}
+\textbf{Calculus in one sentence.} The derivative localizes change; the integral
+accumulates local contributions; the fundamental theorem shows these operations
+are deeply linked.
+\end{keybox}
+
+\practice{(a) Differentiate \(3x^4-2x+7\). (b) Find the tangent line to \(x^2\)
+at x=2. (c) Integrate \(6x^2\) from 0 to 3. (d) A position is
+\(s(t)=t^3-6t^2+9t\); find velocity and the times when velocity is zero.
+(e) Explain why \(\int_a^b f\) can be negative.}
+
+\bridge{Vectors and matrices organize many variables at once. Linear algebra is
+the algebra of spaces, transformations, equations, data, and modern computing.}
+
+% -----------------------------------------------------------------------------
+\chapter{Linear algebra: vectors, matrices, and transformations}
+\chapterintro{Learn the language used to describe many simultaneous quantities,
+geometric transformations, data sets, and linear models.}
+
+\section{Vectors and spaces}
+An n-dimensional vector is an ordered list \(v=(v_1,\ldots,v_n)\). Vectors can
+be added and scaled. A vector space is a collection where these operations obey
+rules such as associativity, distributivity, and the existence of a zero vector.
+The coordinate plane \(\R^2\), ordinary three-dimensional space \(\R^3\), and
+polynomials of bounded degree are examples.
+
+\section{Matrices and systems}
+A matrix is a rectangular array. The system
+\[
+  2x+y=5,\qquad x-y=1
+\]
+can be written
+\[
+ \begin{bmatrix}2&1\\1&-1\end{bmatrix}
+ \begin{bmatrix}x\\y\end{bmatrix}
+ =\begin{bmatrix}5\\1\end{bmatrix}.
+\]
+Row operations transform a system without changing its solution set. Gaussian
+elimination is systematic bookkeeping for these operations.
+
+\section{Linear transformations}
+A transformation T is linear if
+\[
+ T(u+v)=T(u)+T(v),\qquad T(cv)=cT(v).
+\]
+Every linear transformation between finite-dimensional coordinate spaces is
+represented by a matrix once bases are chosen. Matrix multiplication is function
+composition, which explains why its order matters.
+
+\section{Independence, basis, and dimension}
+Vectors are linearly independent if no vector in the list can be made from the
+others. A basis is an independent spanning set. The number of basis vectors is
+the dimension. Coordinates are not intrinsic; the underlying vector is, while
+its description depends on the chosen basis.
+
+\section{Determinants and eigenvalues}
+The determinant measures signed area or volume scaling. A zero determinant means
+the transformation collapses dimension and the matrix is not invertible. An
+eigenvector keeps its direction under a transformation:
+\[
+ Av=\lambda v.
+\]
+The scalar \(\lambda\) is an eigenvalue. Eigenvalues reveal stable directions,
+growth rates, modes of vibration, and long-run behavior of repeated processes.
+
+\section{Inner products and least squares}
+The dot product gives length and angle. In data analysis, the least-squares
+method finds the vector in a model space closest to observed data. The normal
+equations are
+\[
+ A^\mathsf{T}A\hat x=A^\mathsf{T}b.
+\]
+Modern machine learning, signal processing, computer graphics, and statistics
+all rely heavily on this geometric viewpoint.
+
+\begin{example}
+The matrix
+\[
+ R=\begin{bmatrix}\cos\theta&-\sin\theta\\
+ \sin\theta&\cos\theta\end{bmatrix}
+\]
+rotates a vector by angle \(\theta\) without changing its length. The columns
+are the images of the standard basis vectors.
+\end{example}
+
+\practice{(a) Add \((1,2,3)\) and \((-2,0,4)\). (b) Solve the two-equation system
+in the chapter by elimination. (c) Decide whether \((1,2)\) and \((2,4)\) are
+independent. (d) Find the determinant of \(\begin{bmatrix}3&1\\2&4\end{bmatrix}\).
+(e) What happens to a vector when an eigenvalue has absolute value less than 1?}
+
+\bridge{Probability formalizes uncertainty. Statistics uses data to learn about
+unknown processes, while linear algebra provides much of its computational core.}
+
+% -----------------------------------------------------------------------------
+\chapter{Probability: uncertainty made mathematical}
+\chapterintro{Model random events, update beliefs with evidence, and quantify
+variation rather than confusing chance with ignorance or certainty.}
+
+\section{Sample spaces and events}
+A sample space \(\Omega\) lists possible outcomes. An event A is a subset of
+\(\Omega\). A probability measure assigns a number \(P(A)\in[0,1]\), with
+\(P(\Omega)=1\) and additivity for disjoint events.
+
+For equally likely finite outcomes,
+\[
+ P(A)=\frac{\text{number of favorable outcomes}}
+ {\text{number of possible outcomes}}.
+\]
+
+\section{Conditional probability and Bayes' rule}
+The conditional probability of A given B is
+\[
+ P(A\mid B)=\frac{P(A\cap B)}{P(B)},\qquad P(B)>0.
+\]
+Bayes' rule reverses the direction of conditioning:
+\[
+ P(A\mid B)=\frac{P(B\mid A)P(A)}{P(B)}.
+\]
+It explains why a positive test result need not mean a high chance of disease
+when the base rate is low.
+
+\begin{example}
+Suppose a condition affects 1\% of people. A test detects it 99\% of the time and
+has a 5\% false-positive rate. Out of 10,000 people, about 99 true positives and
+495 false positives occur, so the probability of the condition given a positive
+test is about \(99/(99+495)=16.7\%\), not 99\%.
+\end{example}
+
+\section{Random variables}
+A random variable maps outcomes to numbers. Its expected value is a probability-
+weighted average:
+\[
+ \mathbb E[X]=\sum_x xP(X=x)
+\]
+for a discrete variable. Variance measures spread:
+\[
+ \operatorname{Var}(X)=\mathbb E[(X-\mathbb E X)^2].
+\]
+
+\section{Important distributions}
+The Bernoulli distribution models one success/failure trial. The binomial models
+the number of successes in n independent Bernoulli trials. The normal distribution
+models a symmetric bell-shaped quantity and often appears through aggregation.
+The Poisson distribution models counts over time or space when events are rare
+and approximately independent.
+
+\section{Large numbers and the central limit idea}
+The law of large numbers says that averages of repeated independent observations
+tend to stabilize near the expected value. The central limit theorem says that,
+under broad conditions, a standardized average becomes approximately normal as
+the sample grows. These results explain why probability supports statistical
+inference.
+
+\begin{warning}
+\textbf{Independence is an assumption, not a default.} Repeated measurements,
+social observations, financial returns, and online behavior can be dependent.
+Ignoring dependence often makes uncertainty look falsely small.
+\end{warning}
+
+\practice{(a) What is the probability of two heads in two fair coin flips? (b)
+Explain the difference between \(P(A\mid B)\) and \(P(B\mid A)\). (c) Find the
+expected value of a fair six-sided die. (d) If X is Bernoulli with success
+probability p, find \(\mathbb E[X]\) and \(\operatorname{Var}(X)\). (e) Give a
+real example where independence is doubtful.}
+
+\bridge{Statistics asks how to learn from finite, noisy data: what is estimated,
+how uncertain it is, and which claims are justified by the design.}
+
+% -----------------------------------------------------------------------------
+\chapter{Statistics, inference, and data}
+\chapterintro{Turn observations into cautious conclusions using sampling,
+estimation, uncertainty intervals, tests, regression, and causal design.}
+
+\section{Describing data}
+A data set can be summarized by its center and spread. The mean is sensitive to
+outliers; the median is the middle ordered value; the range is max minus min;
+the variance and standard deviation measure squared and ordinary spread.
+Plots reveal shape: histograms, box plots, scatter plots, and time series each
+answer different questions.
+
+\section{Populations, samples, and estimators}
+The population is the target set; the sample is what was observed. An estimator
+is a rule for using sample data to estimate an unknown parameter. Bias measures
+systematic error; variance measures how much an estimator would change across
+repeated samples. A larger sample usually reduces random uncertainty but cannot
+repair a biased sampling process.
+
+\section{Confidence intervals}
+A confidence interval is a procedure with a long-run coverage property. A 95\%
+confidence interval does not mean there is a 95\% probability that a fixed
+parameter is inside this particular interval in the ordinary frequentist
+interpretation. It means that the procedure captures the parameter in about 95\%
+of repeated samples under its assumptions.
+
+\section{Hypothesis tests}
+A test compares data to a null model. The p-value is the probability, under the
+null model, of data at least as incompatible with the null as the observed data.
+It is not the probability that the null is true, and it does not measure practical
+importance. Multiple testing, selective reporting, and flexible analysis can
+make small p-values misleading.
+
+\section{Regression}
+Linear regression models an outcome as
+\[
+ y=\beta_0+\beta_1x+\eps.
+\]
+The coefficient \(\beta_1\) is a conditional association under the model. It is
+not automatically a causal effect. Confounding, reverse causality, measurement
+error, selection, and extrapolation matter.
+
+\section{Causality}
+To learn whether X causes Y, variation in X must be isolated from alternative
+explanations. Randomized experiments use assignment by chance. Observational
+strategies include matching, regression discontinuity, difference-in-differences,
+instrumental variables, and natural experiments. Each needs assumptions that
+should be stated and investigated.
+
+\begin{keybox}
+\textbf{A disciplined data question:} What is the target population? How were
+the observations generated? What quantity is being estimated? What assumptions
+connect the data to that quantity? How large is the uncertainty? What would
+change the conclusion?
+\end{keybox}
+
+\practice{(a) Give one reason the mean and median can differ. (b) Explain why a
+large biased sample is not automatically informative. (c) Interpret a slope of
+2.4 in a regression of test score on study hours, including one caveat. (d) What
+does a p-value not tell you? (e) Name an assumption required for a randomized
+experiment to estimate an average treatment effect.}
+
+\bridge{Differential equations describe how a quantity changes over time or space.
+They connect calculus to physical, biological, economic, and engineered systems.}
+
+% -----------------------------------------------------------------------------
+\chapter{Differential equations and dynamical systems}
+\chapterintro{Model evolving systems by relating a quantity to its derivatives,
+then study solutions, stability, equilibrium, and long-run behavior.}
+
+\section{The modeling idea}
+An ordinary differential equation (ODE) contains derivatives with respect to one
+independent variable. For population growth,
+\[
+ \frac{dP}{dt}=rP
+\]
+says the growth rate is proportional to the current population. Its solutions are
+\(P(t)=P_0e^{rt}\).
+
+\section{First-order equations}
+A separable equation has the form \(y'=g(x)h(y)\). Rearrange and integrate:
+\[
+ \frac{1}{h(y)}\dd y=g(x)\dd x.
+\]
+Linear first-order equations can be solved using an integrating factor. Initial
+conditions select one solution from a family.
+
+\section{Second-order equations}
+The equation \(my''+cy'+ky=0\) models a damped spring. Try \(y=e^{rt}\) to get
+the characteristic equation \(mr^2+cr+k=0\). The roots determine whether the
+motion decays, oscillates, or grows.
+
+\section{Systems and phase space}
+Several first-order equations can be written
+\[
+ \mathbf{x}'=F(\mathbf{x},t).
+\]
+An equilibrium satisfies \(F(\mathbf{x}^*)=0\). A phase portrait shows trajectories
+through state space. Stability asks whether nearby starting states stay near or
+move away.
+
+\section{Numerical solutions and chaos}
+Many equations have no elementary closed form. Euler's method uses
+\[
+ y_{n+1}=y_n+h f(t_n,y_n)
+\]
+to step forward. Smaller step sizes often improve accuracy but increase cost.
+Nonlinear systems can be deterministic yet highly sensitive to initial conditions;
+this is the setting of chaos.
+
+\begin{example}
+For \(y'=-2y\) with \(y(0)=3\), separation gives
+\(\ln|y|=-2t+C\), hence \(y=3e^{-2t}\). The solution decays toward zero, and
+the time constant is governed by the rate 2.
+\end{example}
+
+\practice{(a) Solve \(y'=3y\), \(y(0)=2\). (b) What does an equilibrium mean in
+a population model? (c) For \(y'=-y\), describe stability. (d) Perform one Euler
+step with h=0.1 for \(y'=y\), \(y(0)=1\). (e) Give one example of a system
+whose future depends on initial conditions.}
+
+\bridge{The next part moves from core tools to major mathematical worlds: number
+systems, algebraic structure, analysis, topology, geometry, and computation.}
+
+% -----------------------------------------------------------------------------
+\part{The wider mathematical universe}
+% -----------------------------------------------------------------------------
+
+\chapter{Number theory and abstract algebra}
+\chapterintro{Study arithmetic at a structural level: divisibility, congruences,
+symmetry, and the algebraic systems that generalize familiar operations.}
+
+\section{Number theory}
+Number theory investigates integers and related objects. The Euclidean algorithm
+finds greatest common divisors; Bezout's identity says that for integers a,b,
+there exist r,s with \(ra+sb=\gcd(a,b)\). The fundamental theorem of arithmetic
+says prime factorization is unique up to order.
+
+\section{Congruences and primes}
+Modular arithmetic studies integers up to a fixed remainder system. Questions about
+when equations such as \(ax\equiv b\pmod m\) have solutions lead to ideas of
+invertibility, prime moduli, and the Chinese remainder theorem. Prime numbers are
+the multiplicative atoms of the integers; their distribution is irregular but
+follows deep global patterns.
+
+\section{Groups: symmetry made algebraic}
+\begin{definition}
+A group is a set G with a binary operation satisfying closure, associativity, an
+identity element, and inverses for every element.
+\end{definition}
+The integers under addition form a group. Rotations and reflections of a shape
+form a group under composition. A group isolates the common algebra of symmetry
+without requiring a particular geometric picture.
+
+\section{Rings and fields}
+A ring supports addition and multiplication with distributivity; the integers
+are a ring. A field is a ring in which every nonzero element has a multiplicative
+inverse; the rationals, reals, and complex numbers are fields. Finite fields are
+central to coding theory and cryptography.
+
+\section{Homomorphisms and structure}
+A homomorphism preserves operations. Its kernel records what maps to the identity,
+and its image records what is reached. Quotients identify elements that are treated
+as equivalent. These ideas compress complicated objects while retaining the
+structure that matters.
+
+\section{Why this matters}
+Abstract algebra explains solvability of equations, symmetry in chemistry and
+physics, error-correcting codes, cryptographic protocols, and the behavior of
+linear transformations. It also teaches a general mathematical move: replace a
+messy collection of examples with an object defined by a small list of laws.
+
+\practice{(a) Use the Euclidean algorithm to find \(\gcd(252,105)\). (b) Solve
+\(3x\equiv1\pmod7\). (c) Give an example of a group operation. (d) Explain why
+the integers are not a field. (e) What property must a homomorphism preserve?}
+
+\bridge{Analysis asks what calculus statements really require: limits, infinite
+processes, convergence, continuity, and integration built with precision.}
+
+% -----------------------------------------------------------------------------
+\chapter{Real and complex analysis}
+\chapterintro{Make the ideas of calculus rigorous and extend them to infinite
+series, functions, measure, and the geometry of complex numbers.}
+
+\section{Completeness of the real numbers}
+The reals are more than a number line with decimals. They are complete: every
+nonempty set bounded above has a least upper bound. This prevents gaps such as
+the missing point that would be needed for \(x^2=2\). Completeness supports the
+intermediate value theorem, convergence theory, and the existence of limits.
+
+\section{Sequences and series}
+A sequence \((a_n)\) converges to L if its terms eventually lie arbitrarily close
+to L. An infinite series \(\sum a_n\) is defined through partial sums. The
+geometric series converges when \(\abs r<1\):
+\[
+ \sum_{n=0}^{\infty}r^n=\frac1{1-r}.
+\]
+Convergence tests compare positive terms, ratios, roots, or alternating signs.
+
+\section{Continuity and differentiation}
+Epsilon-delta definitions replace “gets close” with quantified control. A
+function is continuous if small input changes force small output changes. The
+extreme value theorem says a continuous function on a closed bounded interval
+attains a maximum and minimum.
+
+\section{Measure and integration}
+Lebesgue measure generalizes length, area, and volume to complicated sets. The
+Lebesgue integral handles limits and functions that are awkward for Riemann
+integration. Measure theory is the foundation of modern probability and much of
+analysis.
+
+\section{Complex numbers}
+A complex number is \(z=a+bi\), where \(i^2=-1\). The complex plane represents
+z as a point; polar form is
+\[
+ z=re^{i\theta}=r(\cos\theta+i\sin\theta).
+\]
+Multiplication scales by r and rotates by \(\theta\). Euler's identity
+\(e^{i\pi}+1=0\) connects five central constants.
+
+\section{Analytic functions and transforms}
+A complex function differentiable in a neighborhood is analytic and remarkably
+rigid. Contour integration, residues, Fourier series, and Fourier transforms use
+complex analysis to study waves, signals, differential equations, and number
+theory.
+
+\practice{(a) For what r does the geometric series converge? (b) Explain the
+difference between a sequence converging and a series converging. (c) Write
+\(1+i\) in polar form. (d) What does completeness rule out? (e) Name an area where
+Fourier analysis is useful.}
+
+\bridge{Topology studies properties preserved by continuous deformation. Geometry
+then adds measurements such as distance and curvature, and manifolds let us do
+calculus on spaces that are locally flat but globally curved.}
+
+% -----------------------------------------------------------------------------
+\chapter{Topology, geometry, and manifolds}
+\chapterintro{Move beyond formulas in coordinates and study continuity, shape,
+distance, curvature, and spaces assembled from local pieces.}
+
+\section{Topology}
+Topology studies properties unchanged by stretching and bending but not tearing
+or gluing. A topological space specifies which subsets count as open. Continuous
+functions preserve this open-set structure. Connectedness asks whether a space is
+all in one piece; compactness is a strong finite-like property.
+
+\begin{example}
+A coffee mug and a torus have one hole and are topologically equivalent in the
+informal sense. A sphere and a torus are not, because no continuous deformation
+can create or remove a hole.
+\end{example}
+
+\section{Metric spaces}
+A metric d assigns distances satisfying nonnegativity, identity of indiscernibles,
+symmetry, and the triangle inequality. Metric spaces provide a common language
+for convergence, continuity, approximation, and geometry.
+
+\section{Manifolds}
+An n-dimensional manifold is a space that locally resembles \(\R^n\). A circle is
+a one-dimensional manifold; a sphere is a two-dimensional manifold. Coordinates
+may change from one patch to another, so calculus must be compatible across
+coordinate charts.
+
+\section{Differential geometry}
+An inner product on tangent spaces defines a Riemannian metric. It enables lengths,
+angles, geodesics, and curvature. In general relativity, a metric describes the
+geometry of spacetime; in optimization, a geometry can describe the shape of a
+parameter space.
+
+\section{Algebraic topology}
+Algebraic topology assigns algebraic invariants to spaces: the fundamental group
+records loops up to deformation; homology counts higher-dimensional holes. The
+power comes from converting a difficult geometric question into a calculation in
+algebra.
+
+\practice{(a) State an informal difference between topology and geometry. (b)
+Why is a circle locally like a line? (c) What does a metric's triangle inequality
+say? (d) Give an example of a continuous deformation that does not change a
+shape's number of holes. (e) What kind of object does algebraic topology assign
+to a space?}
+
+\bridge{Optimization searches for good decisions, while numerical mathematics
+and computation make mathematical models usable when exact formulas are absent.}
+
+% -----------------------------------------------------------------------------
+\chapter{Optimization, numerical mathematics, and computation}
+\chapterintro{Choose objectives, handle constraints, approximate reliably, and
+understand the computational cost of mathematical solutions.}
+
+\section{Optimization language}
+An optimization problem has an objective, decision variables, and constraints:
+\[
+ \min_x f(x)\quad\text{subject to}\quad g_i(x)\le0,\;h_j(x)=0.
+\]
+A local minimum beats nearby alternatives; a global minimum beats every feasible
+alternative. Convexity is valuable because every local minimum of a convex
+problem is global.
+
+\section{Gradient methods}
+For differentiable \(f\), the negative gradient points toward local decrease:
+\[
+ x_{k+1}=x_k-\alpha_k\nabla f(x_k).
+\]
+The step size \(\alpha_k\) controls stability and speed. Newton's method uses
+second-derivative information and can converge quickly near a solution, but it
+costs more and may behave badly far away.
+
+\section{Linear and integer programming}
+Linear programming optimizes a linear objective over linear constraints. Its
+feasible region is a polytope, and optima occur at extreme points. Integer
+programming requires some variables to be whole numbers; it models scheduling,
+allocation, routing, and combinatorial decisions but can be computationally hard.
+
+\section{Numerical error}
+\term{Roundoff error} comes from finite precision. \term{Truncation error} comes
+from replacing an infinite or continuous process with a finite one. \term{Conditioning}
+describes how sensitive a problem is to input error; \term{stability} describes
+whether an algorithm magnifies that error.
+
+\begin{example}
+The expression \((1-\cos x)/x^2\) loses precision near x=0 because two nearly
+equal numbers are subtracted. The mathematically equivalent form
+\[
+ \frac{1-\cos x}{x^2}=\frac{\sin^2 x}{x^2(1+\cos x)}
+\]
+is often numerically safer.
+\end{example}
+
+\section{Symbolic and numerical computation}
+Symbolic algebra manipulates exact expressions; numerical computation returns
+approximations. Simulation samples a model's behavior. Verification checks that
+an implementation respects intended properties. Reproducible computation records
+data, code, parameters, and environment so others can inspect the result.
+
+\section{Complexity and computability}
+Some problems are solvable in principle but infeasible at useful scale. Complexity
+theory classifies resource growth; computability theory asks whether an algorithm
+can exist at all. These are mathematical questions about the limits of procedures,
+not only engineering questions about faster machines.
+
+\practice{(a) Identify the objective and constraint in “minimize cost while
+delivering at least 100 units.” (b) For \(f(x)=x^2\), write one gradient descent
+step. (c) What is roundoff error? (d) Give a reason an exact formula may still be
+less useful than a numerical approximation. (e) Why can integer constraints make
+optimization harder?}
+
+\bridge{Mathematical modeling turns all these tools toward the world: it makes
+assumptions explicit, derives consequences, compares predictions with evidence,
+and revises the model when reality disagrees.}
+
+% -----------------------------------------------------------------------------
+\chapter{Mathematical modeling across the sciences}
+\chapterintro{Learn how mathematics becomes a model of a real system, and how to
+combine equations, data, computation, and judgment responsibly.}
+
+\section{The modeling cycle}
+\begin{center}
+\begin{tikzpicture}[
+  node distance=8mm and 12mm,
+  m/.style={rounded corners,draw=line,fill=paper,minimum width=3.0cm,minimum height=8mm,align=center,font=\small},
+  ar/.style={-{Latex[length=2mm]},color=teal,line width=.7pt}
+]
+\node[m] (q) {Question};
+\node[m,right=of q] (a) {Assumptions};
+\node[m,right=of a] (e) {Equations or\\algorithm};
+\node[m,below=of e] (p) {Predictions};
+\node[m,left=of p] (d) {Data or\\observations};
+\node[m,left=of d] (r) {Revision};
+\draw[ar] (q)--(a)--(e)--(p)--(d)--(r)--(q);
+\end{tikzpicture}
+\end{center}
+
+No model is reality. A model is a purpose-built simplification. Good modeling
+means knowing what was ignored, what the parameters mean, how predictions can be
+tested, and where extrapolation becomes speculation.
+
+\section{Dimensional analysis and scaling}
+Equations must be dimensionally consistent: quantities added together need the
+same units. Scaling arguments estimate how outcomes change when a characteristic
+length, time, or population changes. They often reveal the dominant mechanism
+before detailed calculation.
+
+\section{Examples of mathematical worlds}
+\begin{center}
+\begin{tabularx}{\textwidth}{>{\bfseries\color{navy}}p{0.23\textwidth}X}
+\toprule
+Physics & Differential equations, vectors, calculus, symmetry, and geometry.\\
+Biology & Growth models, networks, stochastic processes, statistics, and spatial models.\\
+Economics & Optimization, games, equilibrium, time series, and causal inference.\\
+Computer science & Logic, discrete math, algorithms, algebra, probability, and complexity.\\
+Engineering & Linear systems, control, numerical methods, optimization, and uncertainty.\\
+Social science & Measurement, sampling, statistics, networks, experiments, and models of behavior.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{A model must earn trust}
+Separate calibration from validation. Calibration chooses parameters using data;
+validation tests predictions on information not used for fitting. Check sensitivity:
+would a small change in assumptions produce a large conclusion? Report uncertainty
+and failure modes, not just a single attractive number.
+
+\begin{keybox}
+\textbf{Mathematical honesty.} A precise answer to a poorly defined question is
+not rigor. Rigor includes the definition of the quantity, the assumptions behind
+the method, and the limits of the conclusion.
+\end{keybox}
+
+\practice{(a) Give three assumptions in a simple model of commuting time. (b) Why
+should calibration and validation be separated? (c) Check the dimensional
+consistency of \(d=vt\). (d) Name one situation where a linear model may fail.
+(e) What is sensitivity analysis trying to discover?}
+
+\bridge{You now have the main map. The appendices provide reusable tools, notation,
+answers to selected practice, and a route for turning familiarity into mastery.}
+
+% -----------------------------------------------------------------------------
+\chapter{How the fields fit together}
+\chapterintro{See mathematics as an interconnected ecosystem and choose a next
+route based on your goals.}
+
+\section{A dependency map}
+\begin{center}
+\begin{tikzpicture}[
+  node distance=8mm and 10mm,
+  every node/.style={font=\small},
+  core/.style={rounded corners,draw=blue,fill=softblue,minimum width=2.55cm,minimum height=8mm,align=center},
+  adv/.style={rounded corners,draw=teal,fill=softteal,minimum width=2.55cm,minimum height=8mm,align=center},
+  link/.style={-{Latex[length=2mm]},color=navy,line width=.55pt}
+]
+\node[core] (alg) {Algebra};
+\node[core,below left=of alg] (calc) {Calculus};
+\node[core,below right=of alg] (lin) {Linear algebra};
+\node[core,below=of calc] (prob) {Probability};
+\node[core,below=of lin] (disc) {Discrete math};
+\node[adv,below right=of prob] (stat) {Statistics};
+\node[adv,below left=of disc] (comp) {Computation};
+\node[adv,below=of stat] (model) {Applied models};
+\node[adv,right=of model] (analysis) {Analysis,\\geometry, topology};
+\draw[link] (alg)--(calc); \draw[link] (alg)--(lin); \draw[link] (alg)--(disc);
+\draw[link] (calc)--(prob); \draw[link] (lin)--(prob); \draw[link] (disc)--(comp);
+\draw[link] (prob)--(stat); \draw[link] (lin)--(comp); \draw[link] (calc)--(model);
+\draw[link] (stat)--(model); \draw[link] (comp)--(model); \draw[link] (model)--(analysis);
+\end{tikzpicture}
+\end{center}
+
+The arrows are influences, not rigid prerequisites. Research mathematics often
+creates new connections that a textbook map cannot predict.
+
+\section{Choose a route}
+\begin{description}[style=multiline,leftmargin=3.4cm,labelwidth=3.0cm]
+\item[Software and data] Algebra, discrete math, probability, statistics, linear
+algebra, optimization, and algorithms.
+\item[Physics and engineering] Algebra, trigonometry, vectors, calculus, linear
+algebra, differential equations, numerical methods, and modeling.
+\item[Economics and social science] Algebra, functions, calculus, probability,
+statistics, optimization, causal inference, and game theory.
+\item[Pure mathematics] Proof, logic, sets, linear algebra, real analysis,
+abstract algebra, topology, geometry, and specialized branches.
+\item[Everyday quantitative literacy] Arithmetic, percentages, graphs, probability,
+statistics, and dimensional reasoning.
+\end{description}
+
+\section{What mastery looks like}
+At the next level, you should be able to define objects precisely, derive a method
+instead of only recalling it, choose assumptions consciously, explain a solution
+in words, check a result independently, and transfer an idea to a new setting.
+Speed is useful but secondary to reliable understanding.
+
+\appendix
+
+% -----------------------------------------------------------------------------
+\part*{Appendices}
+\addcontentsline{toc}{part}{Appendices}
+% -----------------------------------------------------------------------------
+\chapter{Problem-solving toolkit}
+
+\section{A universal workflow}
+\begin{enumerate}
+  \item Read the question twice and identify what is being asked.
+  \item Name known quantities, unknowns, units, and constraints.
+  \item Draw a picture, table, graph, or small example.
+  \item Choose a representation: equation, function, vector, probability model,
+        graph, or algorithm.
+  \item Solve one justified step at a time.
+  \item Check sign, size, units, edge cases, and the original statement.
+  \item State the answer in words and note assumptions.
+\end{enumerate}
+
+\section{Useful heuristics}
+Try a simpler case. Work backward. Look for symmetry. Separate cases. Introduce
+a variable. Change representations. Bound the answer. Search for an invariant.
+Ask what would make the statement false. These are not magic tricks; they are
+ways to expose structure.
+
+\section{Common failure modes}
+\begin{center}
+\begin{tabularx}{\textwidth}{>{\bfseries\color{navy}}p{0.32\textwidth}X}
+\toprule
+Failure & Repair\\
+\midrule
+Memorizing without meaning & Re-derive the formula from a picture or definition.\\
+Dropping units & Carry units through every line.\\
+Trusting one method & Verify with estimation, a graph, or a second method.\\
+Confusing association and cause & Ask how the variation in the cause was generated.\\
+Ignoring domain restrictions & Check denominators, roots, logarithms, and intervals.\\
+Stopping after a plausible number & Substitute back and interpret the result.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\chapter{Notation and vocabulary}
+\begin{longtable}{>{\(}p{0.18\textwidth}<{$}p{0.29\textwidth}p{0.45\textwidth}}
+\toprule
+\textbf{Symbol} & \textbf{Meaning} & \textbf{Typical use}\\
+\midrule
+\endhead
+\N,\Z,\Q,\R,\C & natural, integer, rational, real, complex numbers & Number systems\\
+\in & is an element of & Set membership\\
+\forall,\exists & for every, there exists & Quantifiers\\
+\Rightarrow,\Leftrightarrow & implies, if and only if & Logic and proof\\
+\sum,\prod & sum, product & Finite and infinite aggregation\\
+\lim & limit & Analysis and calculus\\
+\frac{d}{dx},\nabla & derivative, gradient & Change and optimization\\
+\int & integral & Accumulation and area\\
+\mathbb P,\mathbb E & probability, expectation & Probability and statistics\\
+\operatorname{Var} & variance & Spread of a random variable\\
+\infty & infinity, not an ordinary number & Limits and unbounded processes\\
+\det A, A^\mathsf{T} & determinant, transpose & Linear algebra\\
+\gcd & greatest common divisor & Number theory\\
+O(f(n)) & growth bounded by a constant multiple of f & Algorithms and complexity\\
+\bottomrule
+\end{longtable}
+
+\chapter{Selected answers}
+These are short checks, not substitutes for working.
+
+\begin{multicols}{2}
+\small
+\begin{enumerate}[label=\textbf{\arabic*.},leftmargin=*]
+\item (a) 45; (b) 126; (c) 30; (d) 31; (e) about 10,000; (f) \(2^2\cdot3^2\cdot5\).
+\item (a) \(3/4\); (b) \(19/12\); (c) \(1/16=6.25\%\); (d) 782; (e) 42 g.
+\item (a) 81 and -81; (b) \(5^{-3}\); (c) \(600\); (d) \(x=11,-3\); (e) contradiction from parity.
+\item (a) \(2x^2+5x-12\); (b) \((x+2)(x+3)\); (c) 6; (d) \((3,1)\); (e) \(x=2,3\); (f) \(75+18h\).
+\item (a) \(\R\setminus\{2\}\); (b) x and -x collide; (c) right 3, up 2; (d) 4; (e) initial size and 4\% growth.
+\item (a) 10; (b) \(9\pi\); (c) \(\pi/2\); (d) 4/5; (e) \(5>0\), same general direction.
+\item (a) \(\exists\) a student who did not pass; (b) if not even then not divisible by 4; (c) \(2a+2b=2(a+b)\); (d) 0; (e) \(x\ne y\Rightarrow f(x)\ne f(y)\).
+\item (a) 17,576; (b) 28; (c) 54,162; (d) 2; (e) vertices are stops and edges are direct routes; (f) interval halves must identify ordered side.
+\item (a) \(12x^3-2\); (b) \(y=4x-4\); (c) 54; (d) \(v=3t^2-12t+9\), at 1 and 3; (e) signed area can include below-axis portions.
+\item (a) \(( -1,2,7)\); (b) \(x=5,y=5\); (c) no; (d) 10; (e) repeated application shrinks the direction.
+\item (a) 1/4; (b) they condition in opposite directions; (c) 3.5; (d) p and \(p(1-p)\); (e) repeated measurements sharing a common shock.
+\item (a) outliers; (b) systematic selection can remain; (c) conditional association per hour; (d) it is not \(P(H_0\mid\text{data})\); (e) assignment is independent of potential outcomes.
+\item (a) \(2e^{3t}\); (b) no net change; (c) stable; (d) 1.1; (e) weather, ecosystems, or chaotic mechanical systems.
+\item (a) 21; (b) x=5 mod 7; (c) integer addition; (d) 2 has no inverse in \(\Z\); (e) operation preservation.
+\item (a) \(\abs r<1\); (b) a sequence is a list, a series is a sum of terms; (c) \(\sqrt2 e^{i\pi/4}\); (d) gaps in the number line; (e) signal processing.
+\item (a) topology ignores metric measurements; (b) each small arc looks like an interval; (c) \(d(x,z)\le d(x,y)+d(y,z)\); (d) stretching a circle; (e) algebraic invariants.
+\item (a) objective cost, constraint delivered \(\ge100\); (b) \(x_{k+1}=x_k-2\alpha x_k\); (c) finite precision; (d) usable approximation may be faster; (e) discrete search destroys convex geometry.
+\end{enumerate}
+\end{multicols}
+
+\chapter{A formula sheet with meaning}
+\begin{center}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{0.35\textwidth}X}
+\toprule
+Arithmetic & \(a(b+c)=ab+ac\), \(a^ma^n=a^{m+n}\)\\
+Line & \(y=mx+b\), \(m=(y_2-y_1)/(x_2-x_1)\)\\
+Quadratic & \(x=(-b\pm\sqrt{b^2-4ac})/(2a)\)\\
+Geometry & \(a^2+b^2=c^2\), \(A_{\text{circle}}=\pi r^2\)\\
+Trigonometry & \(\sin^2\theta+\cos^2\theta=1\)\\
+Derivative & \(f'(x)=\lim_{h\to0}[f(x+h)-f(x)]/h\)\\
+Integral & \(\int_a^b f=F(b)-F(a)\) when \(F'=f\)\\
+Linear algebra & \(Av=b\), \(Av=\lambda v\)\\
+Probability & \(P(A\mid B)=P(A\cap B)/P(B)\)\\
+Statistics & \(z=(\bar x-\mu)/(\sigma/\sqrt n)\) under a normal model\\
+Growth & \(y'=ry\Rightarrow y=y_0e^{rt}\)\\
+Optimization & \(x_{k+1}=x_k-\alpha\nabla f(x_k)\)\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The formula is the visible surface. The meaning is the conditions under which it
+can be used, the objects it relates, and the question it answers.
+
+\chapter{A 12-month learning plan}
+\begin{center}
+\begin{tabularx}{\textwidth}{>{\bfseries\color{navy}}p{0.16\textwidth}X}
+\toprule
+Months 1-2 & Chapters 1-4. Arithmetic, fractions, powers, algebra. Aim for fluency and error checking.\\
+Months 3-4 & Chapters 5-6. Functions, graphs, geometry, trigonometry. Draw everything.\\
+Months 5-6 & Chapters 7-8. Proof, sets, counting, graphs, algorithms. Write complete arguments.\\
+Months 7-8 & Chapters 9-10. Calculus and linear algebra. Connect formulas to geometry.\\
+Months 9-10 & Chapters 11-12. Probability and statistics. Simulate and interpret data.\\
+Month 11 & Chapter 13 plus modeling. Solve and numerically approximate equations.\\
+Month 12 & Sample chapters 14-18 and choose a specialization. Start a serious textbook.\\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+For each study session, spend roughly one third reading, one half solving, and
+one sixth reviewing mistakes. Build small projects: a budgeting model, a graph
+algorithm, a simulation, a regression with a clear estimand, or a differential
+equation model. Projects make the connections durable.
+
+\chapter{Glossary of the big ideas}
+\begin{description}[style=multiline,leftmargin=3.5cm,labelwidth=3.1cm]
+\item[Abstraction] Removing irrelevant detail while preserving structure.
+\item[Algorithm] A finite, precise procedure for solving a class of problems.
+\item[Continuity] Small input changes produce small output changes.
+\item[Derivative] Local rate of change or best linear approximation.
+\item[Dimension] Number of independent directions needed to describe a space.
+\item[Function] A rule assigning exactly one output to each allowed input.
+\item[Invariant] A quantity or property unchanged by an allowed transformation.
+\item[Model] A mathematical simplification built to answer a specified question.
+\item[Proof] A logically valid chain from definitions and known results to a claim.
+\item[Random variable] A numerical quantity determined by a random outcome.
+\item[Structure] A set of objects together with relationships or operations.
+\item[Vector] An object that can be added and scaled, often representing direction or data.
+\end{description}
+
+\backmatter
+\chapter*{Closing perspective}
+\addcontentsline{toc}{chapter}{Closing perspective}
+
+Mathematics grows by asking the same few questions in increasingly rich settings:
+What are the objects? What relationships matter? What transformations preserve
+them? What changes, and at what rate? What can be counted? What is uncertain? What
+can be proved, computed, or approximated?
+
+You do not need to know every branch to begin. Start with one problem, make every
+step visible, and let the definitions guide you. The field is large because the
+questions are large, but its central habit is simple: turn vague patterns into
+clear objects, then reason carefully about what follows.
+
+\end{document}
